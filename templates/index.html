@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Price Predictor</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-chart-line"></i> Stock Price Predictor</h1>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="/home"></a></li>
+                    <li><a href="/profile"></a></li>
+                    <li><a href="/about"></a></li>
+                    <li><a href="/contact"></a></li>
+                </ul>
+            </nav>
+            <p class="subtitle">Predict future stock prices using machine learning</p>
+        </header>
+        
+        <div class="card">
+            <form id="prediction-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ticker"><i class="fas fa-tag"></i> Stock Ticker:</label>
+                        <input type="text" id="ticker" name="ticker" required placeholder="e.g. AAPL, MSFT, GOOG">
+                    </div>
+                    <div class="form-group">
+                        <label for="days"><i class="fas fa-calendar-alt"></i> Days to Predict:</label>
+                        <input type="number" id="days" name="days" min="1" max="30" value="7" required>
+                    </div>
+                </div>
+                <button type="submit" class="predict-btn">
+                    <i class="fas fa-magic"></i> Predict
+                </button>
+            </form>
+        </div>
+
+        <div class="card results-card" id="results">
+            <h2><i class="fas fa-chart-bar"></i> Prediction Results</h2>
+            <div class="chart-container">
+                <canvas id="stock-chart"></canvas>
+            </div>
+            <div class="stats" id="stats">
+                <div class="stat-box">
+                    <span class="stat-label">Current Price</span>
+                    <span class="stat-value" id="current-price">-</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Predicted Change</span>
+                    <span class="stat-value" id="predicted-change">-</span>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Powered by Gaurav Malviya & Kunwar Satyarth Singh</p>
+        </footer>
+    </div>
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
